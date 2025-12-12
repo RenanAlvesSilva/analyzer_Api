@@ -1,4 +1,4 @@
-🧠 Analyzer API
+<h1>🧠 Analyzer API</h1>
 ATS Inteligente para Análise e Ranqueamento de Currículos
 
 A Analyzer API é um microserviço desenvolvido em FastAPI que utiliza Inteligência Artificial para analisar, pontuar e ranquear currículos com base nos requisitos de uma vaga.
@@ -17,6 +17,7 @@ A API foi projetada para ser agnóstica de frontend, permitindo fácil integraç
 
 🚀 Pronta para MVP e futura escala
 
+```
 🏗️ Arquitetura Geral
 
 Cliente (Site / Sistema RH)
@@ -26,40 +27,43 @@ FastAPI (Analyzer API)
 Agentes de IA (Agno / Gemini)
         ↓
 Ranking e Resposta Estruturada
+```
 
 
+```
 📁 Estrutura de Pastas
 
 ANALYZER_API/
+├── agents/
+│   ├── __init__.py
+│   ├── extractor_agent.py      # Extração de texto (PDF ou texto bruto)
+│   ├── hr_agent.py             # Análise comportamental / RH
+│   ├── orchestrator.py         # Orquestração dos agentes e ranking
+│   ├── scorer_agent.py         # Geração de score final
+│   └── tech_agent.py           # Análise técnica do currículo
 │
-├── agents/                 # Agentes de IA (extração, análise técnica, HR, score)
-│   ├── extractor_agent.py
-│   ├── tech_agent.py
-│   ├── hr_agent.py
-│   └── scorer_agent.py
+├── core/
+│   └── settings.py             # Configurações centrais do projeto
 │
-├── core/                   # Configurações centrais
-│   └── settings.py
+├── db/                          # Camada de persistência (opcional / futura)
 │
-├── db/                     # Camada de persistência (opcional / futura)
-│   └── base.py
+├── models/                     # Modelos internos de domínio
 │
-├── models/                 # Modelos internos de domínio
-│   └── ranking.py
+├── schemas/
+│   ├── __init__.py
+│   └── rank.py                 # Schemas Pydantic (request / response)
 │
-├── schemas/                # Schemas Pydantic (request/response)
-│   ├── job.py
-│   ├── candidate.py
-│   └── ranking.py
-│
-├── main.py                 # Entry point da aplicação FastAPI
-│
-├── Dockerfile              # Dockerfile para execução em container
-├── pyproject.toml          # Configuração do projeto (uv)
-├── uv.lock                 # Lockfile de dependências
-├── .env                    # Variáveis de ambiente
-├── .python-version         # Versão do Python
-└── README.md               # Documentação
+├── .env                        # Variáveis de ambiente
+├── .gitignore
+├── .python-version             # Versão do Python
+├── curriculo_raw.txt           # Arquivo de teste
+├── Dockerfile                  # Dockerfile da aplicação
+├── main.py                     # Entry point da aplicação FastAPI
+├── pyproject.toml              # Configuração do projeto (uv)
+├── uv.lock                     # Lockfile de dependências
+└── README.md
+
+```
 
 
 🧩 Estrutura de Código (Visão Lógica)
@@ -93,26 +97,37 @@ Retornar ranking final
 Crie um arquivo .env na raiz do projeto:
 GEMINI_API=SUA_CHAVE_DE_API(pode ser qualquer chave de IA, só terá que configurar no core/config.py)
 
-▶️ Como Rodar Localmente (Sem Docker)
+<h2>▶️ Como Rodar Localmente (Sem Docker)</h2>
 1️⃣ Instalar o uv
+
+```
 pip install uv
+```
 
 2️⃣ Instalar dependências
+```
 uv sync
+```
 
 3️⃣ Rodar o servidor
+```
 fastapi dev main.py
+```
 
 Acesse:
 http://localhost:8000/docs
 
-🐳 Como Rodar com Docker
+<h2>🐳 Como Rodar com Docker</h2>
 
 1️⃣ Build da imagem
+```
 docker build -t analyzer-api .
+```
 
 2️⃣ Executar container
+```
 docker run -p 8000:8000 analyzer-api
+```
 
 Acesse:
 http://localhost:8000/docs
@@ -124,6 +139,7 @@ POST /api/v1/rank-candidates
 
 Payload
 
+```
 {
   "job": {
     "title": "Desenvolvedor Backend Python",
@@ -141,10 +157,12 @@ Payload
     }
   ]
 }
+```
 
 
 Resposta:
 
+```
 [
   {
     "score": 88,
@@ -153,4 +171,5 @@ Resposta:
     "source_type": "text"
   }
 ]
+```
 
